@@ -198,6 +198,15 @@
  * Final top of shot k: (n - 1 - k) * s. Start: every shot on the middle line.
  * The static layout is the finished staircase; the motion is added further down.
  */
+.stair {
+  container-type: inline-size;
+}
+
+.stair-track {
+  --ratio: 0.58; /* stage height / width: ((n - 1) * s + w * 4/3) / 100 */
+  --stage-w: 100cqw;
+}
+
 .stair-stage {
   --n: 7;
   --w: 21;
@@ -205,7 +214,9 @@
   --pad: 0; /* extra room above and below the shots for the words on small screens */
   container-type: inline-size;
   position: relative;
-  aspect-ratio: 100 / 58; /* (n - 1) * s + w * 4/3 */
+  width: var(--stage-w);
+  margin-inline: auto;
+  aspect-ratio: 1 / var(--ratio);
 }
 
 .stair-shot {
@@ -259,12 +270,15 @@
 }
 
 @media (max-width: 639px) {
+  .stair-track {
+    --ratio: 0.8933;
+  }
+
   .stair-stage {
     --n: 5;
     --w: 31;
     --s: 6;
     --pad: 12;
-    aspect-ratio: 100 / 89.33;
   }
 
   .stair-shot {
@@ -285,19 +299,50 @@
 }
 
 /*
- * Staircase motion. The shots wait on one line until GalleryStair sets data-open,
- * then glide into place by themselves. Without scripting, or with reduced motion,
- * the static staircase shows.
+ * Staircase motion. The stage pins in the middle of the screen (shrunk to fit if
+ * the screen is short) and the scroll distance below it drives the shots from one
+ * line into the staircase. Older browsers and reduced motion keep the static layout.
  */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .stair-stage:not([data-open]) .stair-shot {
+@keyframes stair-step {
+  from {
     transform: translateY(0);
   }
+}
 
-  /* Only on the way in: the rewind happens off screen and is instant. */
-  .stair-stage[data-open] .stair-shot {
-    /* The delay lets the line register before it moves. */
-    transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .stair-track {
+      --room: calc(100svh - var(--header-h));
+      --stage-w: min(100cqw, (var(--room) - 2rem) / var(--ratio));
+      --stick: calc(
+        var(--header-h) + (var(--room) - var(--stage-w) * var(--ratio)) / 2
+      );
+      view-timeline-name: --stair;
+      view-timeline-inset: var(--stick) 0;
+    }
+
+    /* How long the section stays pinned. */
+    .stair-track::after {
+      content: "";
+      display: block;
+      height: 90svh;
+    }
+
+    .stair-stage {
+      position: sticky;
+      top: var(--stick);
+    }
+
+    /* Longhands on purpose: the shorthand would reset the timeline. */
+    .stair-shot {
+      animation-name: stair-step;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+      animation-fill-mode: both;
+      animation-timeline: --stair;
+      /* A short hold on the line before moving, and on the staircase before release. */
+      animation-range: exit-crossing 8svh exit-crossing 78svh;
+    }
   }
 }
 

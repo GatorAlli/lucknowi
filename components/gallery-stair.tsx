@@ -1,7 +1,4 @@
-"use client";
-
 import Image, { type StaticImageData } from "next/image";
-import { useEffect, useRef } from "react";
 import interiorLamps from "@/public/images/gallery-interior-lamps.jpg";
 import beefBihari from "@/public/images/gallery-beef-bihari.jpg";
 import nihari from "@/public/images/gallery-nihari.jpg";
@@ -52,89 +49,65 @@ const shots: Shot[] = [
 ];
 
 /**
- * Seven photographs sit on one line. Once the line is well into view they step
- * into a staircase on their own. The motion is a CSS transition (globals.css);
- * this component only toggles `data-open` on the stage.
+ * Seven photographs sit on one line, then step into a staircase as the visitor
+ * scrolls. The section pins while they move. All of it is CSS (see globals.css).
  */
 export function GalleryStair() {
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    const middle = stage?.querySelector("[data-middle]");
-    if (!stage || !middle) return;
-
-    // Play when the middle shot, which never moves, is clear of the bottom edge.
-    const open = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting))
-          stage.dataset.open = "";
-      },
-      { rootMargin: "0px 0px -25% 0px", threshold: 0.5 },
-    );
-    // Rewind only once the stage is out of sight below, so it can play again.
-    const rewind = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && entry.boundingClientRect.top > 0)
-        delete stage.dataset.open;
-    });
-
-    open.observe(middle);
-    rewind.observe(stage);
-    return () => {
-      open.disconnect();
-      rewind.disconnect();
-    };
-  }, []);
-
   return (
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="overflow-hidden bg-espresso section-y text-linen"
+      className="overflow-clip bg-espresso section-y text-linen"
       data-print="hide"
     >
       <h2 id="gallery-title" className="sr-only">
         Taste of Tradition: a look inside Lucknowi
       </h2>
       <div className="page-x">
-        <div ref={stageRef} className="stair-stage">
-          <span aria-hidden="true" className="stair-word stair-word--start">
-            Taste
-          </span>
-          {shots.map((shot, i) => {
-            const mobileIndex = shots
-              .slice(0, i)
-              .filter((s) => s.mobile).length;
-            return (
-              <figure
-                key={shot.alt}
-                className="stair-shot"
-                data-mobile={shot.mobile ? "" : undefined}
-                data-middle={i === 3 ? "" : undefined}
-                style={
-                  {
-                    "--i": i,
-                    "--j": shot.mobile ? mobileIndex : 0,
-                    "--z": 10 - Math.abs(i - 3),
-                  } as React.CSSProperties
-                }
+        <div className="stair">
+          <div className="stair-track">
+            <div className="stair-stage">
+              <span aria-hidden="true" className="stair-word stair-word--start">
+                Taste
+              </span>
+              {shots.map((shot, i) => {
+                const mobileIndex = shots
+                  .slice(0, i)
+                  .filter((s) => s.mobile).length;
+                return (
+                  <figure
+                    key={shot.alt}
+                    className="stair-shot"
+                    data-mobile={shot.mobile ? "" : undefined}
+                    style={
+                      {
+                        "--i": i,
+                        "--j": shot.mobile ? mobileIndex : 0,
+                        "--z": 10 - Math.abs(i - 3),
+                      } as React.CSSProperties
+                    }
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      placeholder="blur"
+                      sizes="(max-width: 640px) 32vw, 22vw"
+                      className="size-full object-cover"
+                    />
+                  </figure>
+                );
+              })}
+              <span
+                aria-hidden="true"
+                className="stair-word stair-word--middle"
               >
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  placeholder="blur"
-                  sizes="(max-width: 640px) 32vw, 22vw"
-                  className="size-full object-cover"
-                />
-              </figure>
-            );
-          })}
-          <span aria-hidden="true" className="stair-word stair-word--middle">
-            of
-          </span>
-          <span aria-hidden="true" className="stair-word stair-word--end">
-            Tradition
-          </span>
+                of
+              </span>
+              <span aria-hidden="true" className="stair-word stair-word--end">
+                Tradition
+              </span>
+            </div>
+          </div>
         </div>
         <p className="mx-auto mt-12 max-w-[46ch] text-center text-[1.0625rem] leading-relaxed text-linen/80 lg:mt-16">
           Copper handis, clay bowls and a dining room lit by woven lamps. Every
