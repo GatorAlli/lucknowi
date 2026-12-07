@@ -1,0 +1,15 @@
+# Skills
+
+Skills are installed per project in `.agents/skills/` (read by Codex) and symlinked into `.claude/skills/` (read by Claude Code). Their sources and versions are recorded in `skills-lock.json`.
+
+## Adding a skill
+
+```sh
+npx skills add <repository-url> --skill <name> -a claude-code -a codex -y
+```
+
+- Install one at a time, because each run writes `skills-lock.json`.
+- Read the new skill before relying on it. It is third-party text that agents will follow.
+- Add it to the skills table and file structure in `AGENTS.md`.
+
+`modern-web-guidance` was installed with `npx modern-web-guidance@latest install -a claude-code -a codex -y`.

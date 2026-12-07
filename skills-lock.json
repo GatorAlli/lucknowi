@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "conventional-commit": {
+      "commit": "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e",
+      "computedHash": "03c0c972e8d881f8d369f3bd4205761109feba7b770523c50bcba6f3c83e685f",
+      "skillPath": "skills/conventional-commit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "create-readme": {
+      "commit": "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e",
+      "computedHash": "59e7a20cc6e183f31c0161a619b66f96d05656378c1cef886522b6845d33c953",
+      "skillPath": "skills/create-readme/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "9ff2ea3e9f14c14e5123b215c3f695d3b4f9955d",
+      "computedHash": "a7c81a25c7ea1972f7049cd0282545c72ae92237c1b45ba7b1370fab498f5f9b",
+      "skillPath": "packages/playground/.agents/skills/frontend-design/SKILL.md",
+      "source": "vercel-labs/agent-eval",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "postgres-drizzle": {
+      "commit": "0eea7b060d12e3520556a73b15fbfa79480987d1",
+      "computedHash": "8be51fda7b10d594110f7ec6ec0dcd91c2ed19898ae50388df0f4dc8f5536929",
+      "skillPath": "skills/postgres-drizzle/SKILL.md",
+      "source": "ccheney/robust-skills",
+      "sourceType": "github"
+    },
+    "programmatic-seo": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "f37db3caa28d6e8e7d4bc0b73e65db26cae7dfb15b53d97f58a0f2330bca545b",
+      "skillPath": "skills/programmatic-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "1fcd5ce59043593504eefc9c03033667891d663d8c7968fd5d7ced2d7f0d9e1b",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "tailwind-4-docs": {
+      "commit": "634ec184c36e495fae1d8cf7975df7e6969e3a89",
+      "computedHash": "263961b82698e3defdb26dd6a1b7328044517e67a3bbe91c1b33bb2a4273f4ee",
+      "skillPath": "skills/tailwind-4-docs/SKILL.md",
+      "source": "Lombiq/Tailwind-Agent-Skills",
+      "sourceType": "github"
+    },
+    "tailwind-v4": {
+      "commit": "512fc8176036c30b08727aa568e3bf0da1b87973",
+      "computedHash": "9f03d72eee0c223600a61ab48d1b5ba111ddac88cb9bfda38cc93b1d2bd9a088",
+      "skillPath": ".claude/skills/tailwind-v4/SKILL.md",
+      "source": "mastra-ai/mastra",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
