@@ -5,10 +5,10 @@ import { Logo } from "@/components/logo";
 import { MenuIcon, NavOverlay } from "@/components/nav-overlay";
 import { SiteSearch } from "@/components/site-search";
 import {
+  ChevronDownIcon,
   FacebookIcon,
   InstagramIcon,
   PhoneIcon,
-  SearchIcon,
 } from "@/components/icons";
 import { openContact, useScrolledPast } from "@/lib/client";
 import { site } from "@/lib/site";
@@ -100,18 +100,49 @@ export function SiteHeader() {
                 <MenuIcon />
                 <span>Menu</span>
               </button>
+              {/* Below sm there is no room; the menu overlay lists these. */}
               <button
                 type="button"
-                onClick={() => setSearchOpen(true)}
-                aria-haspopup="dialog"
-                className={`${cell} hidden gap-3 px-6 transition-colors hover:text-pale-oak sm:flex`}
+                popoverTarget="order-online"
+                className={`${cell} hidden gap-2 px-4 label-caps whitespace-nowrap transition-colors hover:text-pale-oak sm:flex xl:px-6`}
               >
-                <SearchIcon className="size-4" />
-                <span className="label-caps">Search</span>
-                <kbd className="hidden rounded-control border border-linen/25 px-1.5 py-0.5 font-sans text-[0.6875rem] text-linen/70 xl:inline">
-                  /
-                </kbd>
+                Order online
+                <ChevronDownIcon className="size-4" />
               </button>
+              {/* Pinned under the header; tethered to the button where anchor positioning exists. */}
+              <div
+                id="order-online"
+                popover="auto"
+                className="fixed inset-auto top-(--header-h) left-(--gutter) m-0 min-w-48 border border-linen/15 bg-onyx py-2 text-linen supports-[position-area:block-end]:top-auto supports-[position-area:block-end]:left-auto supports-[position-area:block-end]:[position-area:block-end_span-inline-end]"
+              >
+                <ul>
+                  {site.delivery.map((d) => (
+                    <li key={d.label}>
+                      <a
+                        href={d.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex h-11 items-center px-5 label-caps transition-colors hover:bg-linen hover:text-onyx"
+                      >
+                        {d.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Logo */}
+            <a
+              href="#top"
+              className="flex items-center justify-center px-4 transition-opacity hover:opacity-80"
+              aria-label="Lucknowi, back to top"
+            >
+              <Logo title="Lucknowi" className="h-auto w-27 sm:w-32 lg:w-36" />
+            </a>
+
+            {/* Right cluster */}
+            <div className="flex items-stretch justify-end">
               {/* Below lg there is no room; the menu overlay lists these. */}
               <ul className={`${cell} hidden px-3 lg:flex`}>
                 {site.social.map((s) => {
@@ -131,41 +162,20 @@ export function SiteHeader() {
                   );
                 })}
               </ul>
-            </div>
-
-            {/* Logo */}
-            <a
-              href="#top"
-              className="flex items-center justify-center px-4 transition-opacity hover:opacity-80"
-              aria-label="Lucknowi, back to top"
-            >
-              <Logo title="Lucknowi" className="h-auto w-27 sm:w-32 lg:w-36" />
-            </a>
-
-            {/* Right cluster */}
-            <div className="flex items-stretch justify-end">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                aria-label="Search the site"
-                className="flex w-11 items-center justify-center transition-colors hover:text-pale-oak sm:hidden"
-              >
-                <SearchIcon className="size-5" />
-              </button>
               <a
                 href={site.phone.href}
-                className={`${cell} justify-center gap-3 border-l-0 px-0 transition-colors hover:text-pale-oak sm:border-l sm:px-6`}
+                className={`${cell} justify-center gap-3 border-l-0 px-0 transition-colors hover:text-pale-oak sm:border-l sm:px-4 xl:px-6`}
                 aria-label={`Call ${site.phone.display}`}
               >
                 <PhoneIcon className="size-5 sm:size-4" />
-                <span className="hidden label-caps tabular-nums md:inline">
+                <span className="hidden label-caps tabular-nums xl:inline">
                   {site.phone.display}
                 </span>
               </a>
               <button
                 type="button"
                 onClick={() => openContact("reservation")}
-                className={`${cell} hidden px-6 label-caps transition-colors hover:bg-linen hover:text-onyx lg:flex`}
+                className={`${cell} hidden px-4 label-caps whitespace-nowrap transition-colors hover:bg-linen hover:text-onyx lg:flex xl:px-6`}
               >
                 Book a table
               </button>

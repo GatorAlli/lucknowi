@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+<img src="./app/icon.svg" alt="Lucknowi logo" width="96" />
 
-First, run the development server:
+# Lucknowi
+
+**Taste of Tradition**
+
+The website for Lucknowi, an Indian and Pakistani restaurant on Khilji Road, Dhaka.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-11110F?style=flat-square&logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-11110F?style=flat-square&logo=react)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-11110F?style=flat-square&logo=tailwindcss)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-11110F?style=flat-square&logo=typescript)
+
+[Overview](#overview) • [Getting started](#getting-started) • [Editing content](#editing-content) • [Project structure](#project-structure) • [Brand theme](#brand-theme)
+
+</div>
+
+![The Lucknowi dining room](./public/images/hero-dining-room.jpg)
+
+## Overview
+
+A single-page site built with the Next.js App Router. It takes a visitor from the restaurant's story through its food and menu to a table request.
+
+- **Story and gallery**, with a scroll-driven staircase of photos
+- **Signature dishes** carousel and a weekend breakfast feature
+- **Full menu** in keyboard-navigable category tabs, with a print option
+- **Site search** across sections, dishes and menu items
+- **Guided contact form** for reservations, group events, menu questions and feedback
+
+> [!IMPORTANT]
+> The contact form does not deliver requests yet. The server action in [`app/actions/contact.ts`](./app/actions/contact.ts) validates each request, logs it to the server console and returns a reference number. Connect email, a CRM or messaging before launch, otherwise visitors will expect a call that never comes.
+
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 20.9 or later and npm.
 
 ```bash
+git clone https://github.com/GatorAlli/lucknowi.git
+cd lucknowi
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>. No environment variables are needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> [!TIP]
+> To try the form's error and retry path in development, include `#fail` in any message.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Scripts
 
-## Learn More
+| Command                | Description                         |
+| ---------------------- | ----------------------------------- |
+| `npm run dev`          | Start the development server        |
+| `npm run build`        | Create a production build           |
+| `npm start`            | Serve the production build          |
+| `npm run lint`         | Lint with ESLint                    |
+| `npm run format`       | Format the whole repo with Prettier |
+| `npm run format:check` | Check formatting without writing    |
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Most restaurant content lives in [`lib/site.ts`](./lib/site.ts):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Export            | What it holds                                        |
+| ----------------- | ---------------------------------------------------- |
+| `site`            | Name, address, phone, opening hours and social links |
+| `navLinks`        | Section navigation                                   |
+| `signatureDishes` | Dishes in the carousel                               |
+| `breakfastDishes` | Weekend breakfast features                           |
+| `menu`            | Menu categories, items and prices (in taka)          |
 
-## Deploy on Vercel
+Photos are in `public/images/`, and logos are in `public/brand/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> [!NOTE]
+> Some details are written directly into the code, so a change to the opening hours also needs these updated:
+>
+> - Reservation days and time slots in [`components/contact/flow.ts`](./components/contact/flow.ts)
+> - Visible copy in [`hero.tsx`](./components/hero.tsx), [`story.tsx`](./components/story.tsx), [`breakfast.tsx`](./components/breakfast.tsx) and [`site-search.tsx`](./components/site-search.tsx)
+> - The page description in [`app/layout.tsx`](./app/layout.tsx)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+```text
+app/
+  actions/contact.ts   Server action for contact requests
+  globals.css          Theme tokens and global styles
+  layout.tsx           Fonts and page metadata
+  page.tsx             Order of the page sections
+components/            Page sections and UI pieces
+  contact/             Guided form and its step definitions
+lib/
+  site.ts              Restaurant details and menu
+  client.ts            Scrolling helpers and browser hooks
+public/                Photos and brand assets
+docs/agents/           Guidance for coding agents
+```
+
+The form's steps and validation rules are defined once in `components/contact/flow.ts`, and both the browser and the server use them.
+
+## Brand theme
+
+Colors are defined as Tailwind 4 theme tokens in [`app/globals.css`](./app/globals.css). There is no `tailwind.config` file.
+
+| Color    | Hex       |
+| -------- | --------- |
+| Onyx     | `#11110F` |
+| Linen    | `#F5EEE3` |
+| Pale oak | `#D8CABB` |
+| Copper   | `#B86A35` |
+| Espresso | `#5A2222` |
+
+| Utility             | Typeface             | Used for                          |
+| ------------------- | -------------------- | --------------------------------- |
+| `font-sans`         | DM Sans              | Body, navigation, prices, buttons |
+| `font-heading`      | Cormorant Garamond   | Section headings and menu items   |
+| `font-script`       | Oooh Baby            | Hero and featured dishes          |
+| `font-promo`        | Montserrat ExtraBold | Promotional headlines             |
+| `font-announcement` | Anton                | Availability and offers           |
+
+> [!NOTE]
+> This project runs a recent Next.js release with breaking changes from earlier versions. Check the guides in `node_modules/next/dist/docs/` before writing code, and see [`AGENTS.md`](./AGENTS.md) if you work with a coding agent.

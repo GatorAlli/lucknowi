@@ -43,7 +43,7 @@ export function NavOverlay({ open, onClose, onSearch }: Props) {
               <button
                 type="button"
                 onClick={onClose}
-                className="label-caps flex min-w-11 items-center gap-3 pr-4 transition-colors hover:text-pale-oak sm:pr-6 lg:pl-6"
+                className="flex min-w-11 items-center gap-3 pr-4 label-caps transition-colors hover:text-pale-oak sm:pr-6 lg:pl-6"
                 autoFocus
               >
                 <CloseIcon className="size-4" />
@@ -57,7 +57,7 @@ export function NavOverlay({ open, onClose, onSearch }: Props) {
               <button
                 type="button"
                 onClick={onSearch}
-                className="label-caps flex items-center gap-3 border-linen/15 pl-4 transition-colors hover:text-pale-oak sm:border-l sm:px-6"
+                className="flex items-center gap-3 border-linen/15 pl-4 label-caps transition-colors hover:text-pale-oak sm:border-l sm:px-6"
               >
                 <SearchIcon className="size-4" />
                 <span className="hidden sm:inline">Search</span>
@@ -70,7 +70,10 @@ export function NavOverlay({ open, onClose, onSearch }: Props) {
 
       <div className="page-x flex flex-1 flex-col">
         <div className="grid flex-1 gap-12 border-linen/15 px-0 py-10 sm:border-x sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-0 lg:px-0 lg:py-0">
-          <nav aria-label="Sections" className="flex flex-col justify-center lg:px-12 lg:py-16">
+          <nav
+            aria-label="Sections"
+            className="flex flex-col justify-center lg:px-12 lg:py-16"
+          >
             <ol className="space-y-1">
               {navLinks.map((link, i) => {
                 const isActive = active === link.id;
@@ -87,13 +90,15 @@ export function NavOverlay({ open, onClose, onSearch }: Props) {
                         isActive ? "text-copper-light" : "hover:text-pale-oak"
                       }`}
                     >
-                      <span className="w-6 font-sans text-xs tabular-nums text-linen/50">
+                      <span className="w-6 font-sans text-xs text-linen/50 tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="font-heading text-[2.25rem] leading-[1.1] font-medium sm:text-5xl lg:text-[3.5rem]">
                         {link.label}
                       </span>
-                      {isActive && <span className="sr-only">(current section)</span>}
+                      {isActive && (
+                        <span className="sr-only">(current section)</span>
+                      )}
                     </a>
                   </li>
                 );
@@ -122,7 +127,10 @@ export function NavOverlay({ open, onClose, onSearch }: Props) {
               <p className="label-caps text-linen/60">Hours</p>
               <dl className="mt-3 space-y-2 text-[0.9375rem]">
                 {site.hours.map((h) => (
-                  <div key={h.service} className="flex flex-col sm:flex-row sm:justify-between sm:gap-x-6">
+                  <div
+                    key={h.service}
+                    className="flex flex-col sm:flex-row sm:justify-between sm:gap-x-6"
+                  >
                     <dt className="text-linen/80">
                       {h.days}, {h.service.toLowerCase()}
                     </dt>
@@ -130,6 +138,23 @@ export function NavOverlay({ open, onClose, onSearch }: Props) {
                   </div>
                 ))}
               </dl>
+            </div>
+            <div>
+              <p className="label-caps text-linen/60">Order online</p>
+              <ul className="mt-1 flex flex-wrap gap-x-6">
+                {site.delivery.map((d) => (
+                  <li key={d.label}>
+                    <a
+                      href={d.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-11 items-center label-caps transition-colors hover:text-pale-oak"
+                    >
+                      {d.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-6">
               <a

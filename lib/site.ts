@@ -34,6 +34,13 @@ export const site = {
     { label: "Facebook", href: "https://www.facebook.com/LucknowiByTFH" },
     { label: "Instagram", href: "https://www.instagram.com/lucknowibytfh" },
   ],
+  // TODO(client): replace each platform home page with Lucknowi's own listing
+  // URL, and remove any platform the restaurant is not on.
+  delivery: [
+    { label: "Foodpanda", href: "https://www.foodpanda.com.bd/" },
+    { label: "Foodi", href: "https://foodibd.com/" },
+    { label: "Pathao Food", href: "https://food.pathao.com/" },
+  ],
 } as const;
 
 export const navLinks = [
