@@ -4,9 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
 import { MenuIcon, NavOverlay } from "@/components/nav-overlay";
 import { SiteSearch } from "@/components/site-search";
-import { PhoneIcon, SearchIcon } from "@/components/icons";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  PhoneIcon,
+  SearchIcon,
+} from "@/components/icons";
 import { openContact, useScrolledPast } from "@/lib/client";
 import { site } from "@/lib/site";
+
+const socialIcons = { Facebook: FacebookIcon, Instagram: InstagramIcon };
 
 export function SiteHeader() {
   const scrolled = useScrolledPast(12);
@@ -21,7 +28,8 @@ export function SiteHeader() {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
+      if (progressRef.current)
+        progressRef.current.style.transform = `scaleX(${p})`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -44,7 +52,10 @@ export function SiteHeader() {
         target &&
         (target.isContentEditable ||
           ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      if (
+        (e.key === "k" && (e.metaKey || e.ctrlKey)) ||
+        (e.key === "/" && !typing)
+      ) {
         e.preventDefault();
         setNavOpen(false);
         setSearchOpen(true);
@@ -69,13 +80,13 @@ export function SiteHeader() {
       >
         <a
           href="#main"
-          className="label-caps absolute top-2 left-2 z-10 -translate-y-20 bg-linen px-4 py-3 text-onyx focus:translate-y-0"
+          className="absolute top-2 left-2 z-10 -translate-y-20 bg-linen px-4 py-3 label-caps text-onyx focus:translate-y-0"
         >
           Skip to content
         </a>
         <div className="page-x">
           <div
-            className={`grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-stretch transition-colors sm:border-x duration-300 ${divider}`}
+            className={`grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-stretch transition-colors duration-300 sm:border-x ${divider}`}
           >
             {/* Left cluster */}
             <div className="flex items-stretch">
@@ -84,7 +95,7 @@ export function SiteHeader() {
                 onClick={() => setNavOpen(true)}
                 aria-haspopup="dialog"
                 aria-expanded={navOpen}
-                className="group label-caps flex min-w-11 items-center gap-3 pr-4 transition-colors hover:text-pale-oak sm:pr-6 lg:pl-6"
+                className="group flex min-w-11 items-center gap-3 pr-4 label-caps transition-colors hover:text-pale-oak sm:pr-6 lg:pl-6"
               >
                 <MenuIcon />
                 <span>Menu</span>
@@ -101,6 +112,25 @@ export function SiteHeader() {
                   /
                 </kbd>
               </button>
+              {/* Below lg there is no room; the menu overlay lists these. */}
+              <ul className={`${cell} hidden px-3 lg:flex`}>
+                {site.social.map((s) => {
+                  const SocialIcon = socialIcons[s.label];
+                  return (
+                    <li key={s.label}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Lucknowi on ${s.label}`}
+                        className="flex size-11 items-center justify-center transition-colors hover:text-pale-oak"
+                      >
+                        <SocialIcon className="size-5" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
             {/* Logo */}
@@ -128,14 +158,14 @@ export function SiteHeader() {
                 aria-label={`Call ${site.phone.display}`}
               >
                 <PhoneIcon className="size-5 sm:size-4" />
-                <span className="label-caps hidden tabular-nums md:inline">
+                <span className="hidden label-caps tabular-nums md:inline">
                   {site.phone.display}
                 </span>
               </a>
               <button
                 type="button"
                 onClick={() => openContact("reservation")}
-                className={`${cell} label-caps hidden px-6 transition-colors hover:bg-linen hover:text-onyx lg:flex`}
+                className={`${cell} hidden px-6 label-caps transition-colors hover:bg-linen hover:text-onyx lg:flex`}
               >
                 Book a table
               </button>

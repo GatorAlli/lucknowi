@@ -104,3 +104,17 @@ export const StarIcon = (p: IconProps) => (
     <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
   </Icon>
 );
+
+export const FacebookIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M17 3h-2.5A4.5 4.5 0 0 0 10 7.5V10H7v4h3v7h4v-7h3l.5-4H14V8a1 1 0 0 1 1-1h2Z" />
+  </Icon>
+);
+
+export const InstagramIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M17 7h.01" />
+  </Icon>
+);

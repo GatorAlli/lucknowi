@@ -196,6 +196,7 @@
  * Staircase gallery. All geometry is in cqw (1% of the stage width).
  * n = shots shown, w = shot width, s = vertical step between neighbours.
  * Final top of shot k: (n - 1 - k) * s. Start: every shot on the middle line.
+ * The static layout is the finished staircase; the motion is added further down.
  */
 .stair-stage {
   --n: 7;
@@ -218,8 +219,9 @@
   z-index: var(--z);
   overflow: hidden;
   background: var(--color-espresso-deep);
-  transform: translateY(calc(var(--p) * ((var(--n) - 1) / 2 - var(--k)) * var(--s) * 1cqw));
-  will-change: transform;
+  transform: translateY(
+    calc(((var(--n) - 1) / 2 - var(--k)) * var(--s) * 1cqw)
+  );
 }
 
 .stair-word {
@@ -247,7 +249,9 @@
 
 .stair-word--middle {
   left: 50%;
-  top: calc((var(--pad) + (var(--n) - 1) * var(--s) / 2 + var(--w) * 2 / 3) * 1cqw);
+  top: calc(
+    (var(--pad) + (var(--n) - 1) * var(--s) / 2 + var(--w) * 2 / 3) * 1cqw
+  );
   transform: translate(-50%, -42%);
   z-index: 20;
   color: var(--color-linen);
@@ -277,6 +281,23 @@
 
   .stair-word--middle {
     font-size: 11cqw;
+  }
+}
+
+/*
+ * Staircase motion. The shots wait on one line until GalleryStair sets data-open,
+ * then glide into place by themselves. Without scripting, or with reduced motion,
+ * the static staircase shows.
+ */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stair-stage:not([data-open]) .stair-shot {
+    transform: translateY(0);
+  }
+
+  /* Only on the way in: the rewind happens off screen and is instant. */
+  .stair-stage[data-open] .stair-shot {
+    /* The delay lets the line register before it moves. */
+    transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
   }
 }
 
