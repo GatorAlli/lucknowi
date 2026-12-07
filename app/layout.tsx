@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Anton,
   Cormorant_Garamond,
@@ -32,8 +32,18 @@ const announcementFont = Anton({
 });
 
 export const metadata: Metadata = {
-  title: "Lucknowi",
-  description: "A taste of tradition.",
+  title: "Lucknowi | Taste of Tradition, Khilji Road, Dhaka",
+  description:
+    "Indian and Pakistani restaurant on Khilji Road, Dhaka. Nihari, galouti, kebabs and dum biryani. Open every day from 4 PM, breakfast Thursday to Saturday.",
+  openGraph: {
+    title: "Lucknowi | Taste of Tradition",
+    description: "Indian and Pakistani cooking on Khilji Road, Dhaka.",
+    images: ["/images/hero-dining-room.jpg"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#11110f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

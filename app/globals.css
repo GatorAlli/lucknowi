@@ -10,10 +10,14 @@
   --font-announcement: var(--font-anton), sans-serif;
 
   --color-onyx: #11110f;
+  --color-onyx-soft: #1b1a17;
   --color-linen: #f5eee3;
   --color-pale-oak: #d8cabb;
   --color-copper: #b86a35;
+  --color-copper-light: #d08a57;
   --color-espresso: #5a2222;
+  --color-espresso-deep: #461a1a;
+  --color-ink-muted: #5c4f47;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,6 +54,24 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* One corner radius for controls (buttons, inputs, choices). Images stay square. */
+  --radius-control: 2px;
+
+  /* Fluid type scale */
+  --text-display: clamp(2.75rem, 1.6rem + 4.8vw, 5.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.015em;
+  --text-title: clamp(2.25rem, 1.55rem + 2.9vw, 3.75rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.12em;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 :root {
@@ -85,13 +107,273 @@
   --sidebar-accent-foreground: #11110f;
   --sidebar-border: #c5b3a2;
   --sidebar-ring: #5a2222;
+
+  /* Layout rhythm: every section and gutter comes from these. */
+  --gutter: 1.25rem;
+  --section-y: 5.5rem;
+  --header-h: 4.25rem;
+  --focus: #b86a35;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 3rem;
+    --section-y: 8rem;
+    --header-h: 4.75rem;
+  }
+}
+
+/* Horizontal page frame shared by every section. */
+@utility page-x {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Small uppercase label used for eyebrows, nav items and table heads. */
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 500;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-copper);
+    color: var(--color-linen);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/*
+ * Staircase gallery. All geometry is in cqw (1% of the stage width).
+ * n = shots shown, w = shot width, s = vertical step between neighbours.
+ * Final top of shot k: (n - 1 - k) * s. Start: every shot on the middle line.
+ */
+.stair-stage {
+  --n: 7;
+  --w: 21;
+  --s: 5;
+  --pad: 0; /* extra room above and below the shots for the words on small screens */
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 100 / 58; /* (n - 1) * s + w * 4/3 */
+}
+
+.stair-shot {
+  --k: var(--i);
+  position: absolute;
+  margin: 0;
+  width: calc(var(--w) * 1cqw);
+  aspect-ratio: 3 / 4;
+  left: calc(var(--k) * (100 - var(--w)) / (var(--n) - 1) * 1cqw);
+  top: calc((var(--pad) + (var(--n) - 1) * var(--s) / 2) * 1cqw);
+  z-index: var(--z);
+  overflow: hidden;
+  background: var(--color-espresso-deep);
+  transform: translateY(calc(var(--p) * ((var(--n) - 1) / 2 - var(--k)) * var(--s) * 1cqw));
+  will-change: transform;
+}
+
+.stair-word {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  font-size: 10.5cqw;
+  pointer-events: none;
+}
+
+.stair-word--start {
+  top: 0;
+  left: 0;
+  color: var(--color-copper-light);
+}
+
+.stair-word--end {
+  right: 0;
+  bottom: 0;
+  color: var(--color-copper-light);
+}
+
+.stair-word--middle {
+  left: 50%;
+  top: calc((var(--pad) + (var(--n) - 1) * var(--s) / 2 + var(--w) * 2 / 3) * 1cqw);
+  transform: translate(-50%, -42%);
+  z-index: 20;
+  color: var(--color-linen);
+  font-size: 9cqw;
+}
+
+@media (max-width: 639px) {
+  .stair-stage {
+    --n: 5;
+    --w: 31;
+    --s: 6;
+    --pad: 12;
+    aspect-ratio: 100 / 89.33;
+  }
+
+  .stair-shot {
+    --k: var(--j);
+  }
+
+  .stair-shot:not([data-mobile]) {
+    display: none;
+  }
+
+  .stair-word {
+    font-size: 13cqw;
+  }
+
+  .stair-word--middle {
+    font-size: 11cqw;
+  }
+}
+
+/* Hero load-in: one short, staged entrance on first paint. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-rise {
+  animation: rise-in 0.9s var(--ease-out-quart) both;
+}
+
+.anim-settle {
+  animation: settle-in 1.6s var(--ease-out-quart) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print: a clean one-column page that keeps the menu, hours and contact details. */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  [data-print="hide"],
+  header[data-site-header],
+  dialog {
+    display: none !important;
+  }
+
+  [data-print="plain"] {
+    background: #fff !important;
+    color: #000 !important;
+    padding-block: 0 !important;
+  }
+
+  [data-print="plain"] * {
+    color: #000 !important;
+    border-color: #999 !important;
+  }
+
+  [data-menu-panel] {
+    display: block !important;
+    break-inside: avoid;
+    margin-bottom: 8mm;
+  }
+
+  a[href^="tel:"]::after,
+  a[href^="mailto:"]::after {
+    content: "";
   }
 }
