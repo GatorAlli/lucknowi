@@ -1,3 +1,9 @@
+## Brand theme
+
+- Use the palette and semantic tokens in `app/globals.css`: onyx `#11110F`, linen `#F5EEE3`, pale oak `#D8CABB`, copper `#B86A35`, and espresso `#5A2222`.
+- Use `font-sans` (DM Sans) for body, navigation, prices, footer, and buttons; `font-heading` (Cormorant Garamond) for section headings and menu items; `font-script` (Oooh Baby) for hero and featured dishes; `font-promo` (Montserrat ExtraBold) for promotional headlines; and `font-announcement` (Anton) for availability and offers.
+- Use the original Lucknowi logo in navigation and footer when the asset is available.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
