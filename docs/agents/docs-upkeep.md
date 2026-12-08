@@ -1,7 +1,6 @@
 # Maintaining the agent docs
 
-- `AGENTS.md` holds what every task needs. Put instructions that apply only to some tasks in a file in `docs/agents/`, and link it from the table in section 2.
-- Do not copy content between `AGENTS.md`, `CLAUDE.md` and `docs/agents/`. Link to it.
-- In the file structure tree, give every entry a `# what it is for` comment. Leave out generated and ignored items (`node_modules`, `.next`, `.env*`, `*.tsbuildinfo`, `next-env.d.ts`) and the files inside each installed skill.
-- Keep the `<!-- BEGIN:nextjs-agent-... -->` blocks verbatim at the bottom of `AGENTS.md`. Hand-written content goes above them. `next dev` writes them.
-- Check the tree against the files Git sees: `git ls-files --cached --others --exclude-standard`.
+- Keep task-specific instructions in `docs/agents/` and link each guide from `AGENTS.md`.
+- Check the [project file tree](files-structure.md) against `git ls-files --cached --others --exclude-standard` so the tree also covers newly added files before staging. Give each file and directory a short purpose comment.
+- Omit generated build and local environment artifacts such as `node_modules`, `.next`, `.env*`, `*.tsbuildinfo`, and `next-env.d.ts`. Include tracked assets, dependency locks, and installed skill files.
+- Keep the Next.js agent blocks verbatim at the bottom of `AGENTS.md`. Place hand-written content above them.
